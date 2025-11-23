@@ -1,0 +1,101 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome to ReportingApp</h1>
+    <p class="lead">A secure platform for submitting and managing reports.</p>
+</div>
+
+<div class="row mt-5">
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="bi bi-file-earmark-plus display-4 text-primary mb-3"></i>
+                    <h5 class="card-title">Submit a Report</h5>
+                    <p class="card-text">Create and submit a new report to the system.</p>
+                    <a asp-controller="Report" asp-action="Create" class="btn btn-primary">
+                        <i class="bi bi-plus-circle"></i> New Report
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="bi bi-list-ul display-4 text-info mb-3"></i>
+                    <h5 class="card-title">My Reports</h5>
+                    <p class="card-text">View all reports you have submitted.</p>
+                    <a asp-controller="Report" asp-action="MyReports" class="btn btn-info">
+                        <i class="bi bi-eye"></i> View Reports
+                    </a>
+                </div>
+            </div>
+        </div>
+        @if (User.IsInRole("Admin"))
+        {
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 shadow-sm border-warning">
+                    <div class="card-body text-center">
+                        <i class="bi bi-speedometer2 display-4 text-warning mb-3"></i>
+                        <h5 class="card-title">Admin Dashboard</h5>
+                        <p class="card-text">Access the administrative dashboard.</p>
+                        <a asp-controller="Admin" asp-action="Index" class="btn btn-warning">
+                            <i class="bi bi-gear"></i> Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 shadow-sm border-danger">
+                    <div class="card-body text-center">
+                        <i class="bi bi-bell display-4 text-danger mb-3"></i>
+                        <h5 class="card-title">Notifications</h5>
+                        <p class="card-text">
+                            @if (ViewBag.UnreadNotifications > 0)
+                            {
+                                <span class="badge bg-danger">@ViewBag.UnreadNotifications New</span>
+                            }
+                            else
+                            {
+                                <span>No new notifications</span>
+                            }
+                        </p>
+                        <a asp-controller="Admin" asp-action="Notifications" class="btn btn-danger">
+                            <i class="bi bi-bell"></i> View Notifications
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="bi bi-box-arrow-in-right display-4 text-success mb-3"></i>
+                    <h5 class="card-title">Login</h5>
+                    <p class="card-text">Already have an account? Sign in to access your dashboard.</p>
+                    <a asp-controller="Account" asp-action="Login" class="btn btn-success">
+                        <i class="bi bi-door-open"></i> Login
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="bi bi-person-plus display-4 text-primary mb-3"></i>
+                    <h5 class="card-title">Register</h5>
+                    <p class="card-text">New to ReportingApp? Create an account to get started.</p>
+                    <a asp-controller="Account" asp-action="Register" class="btn btn-primary">
+                        <i class="bi bi-person-plus"></i> Register
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

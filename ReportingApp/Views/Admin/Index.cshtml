@@ -1,0 +1,120 @@
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+        <li class="breadcrumb-item active">Admin Dashboard</li>
+    </ol>
+</nav>
+
+<h2><i class="bi bi-speedometer2"></i> Admin Dashboard</h2>
+
+<div class="row mt-4">
+    <div class="col-md-4 mb-4">
+        <div class="card bg-primary text-white shadow">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6 class="text-uppercase">Total Reports</h6>
+                        <h2 class="display-6">@ViewBag.TotalReports</h2>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="bi bi-file-earmark-text display-4 opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-0">
+                <a asp-action="Reports" class="text-white text-decoration-none">
+                    View All <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card bg-danger text-white shadow">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6 class="text-uppercase">Unread Notifications</h6>
+                        <h2 class="display-6">@ViewBag.UnreadNotifications</h2>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="bi bi-bell display-4 opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-0">
+                <a asp-action="Notifications" class="text-white text-decoration-none">
+                    View All <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card bg-success text-white shadow">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6 class="text-uppercase">Total Users</h6>
+                        <h2 class="display-6">@ViewBag.TotalUsers</h2>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="bi bi-people display-4 opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-lightning"></i> Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group list-group-flush">
+                    <a asp-action="Reports" class="list-group-item list-group-item-action">
+                        <i class="bi bi-file-earmark-text text-primary"></i> View All Reports
+                    </a>
+                    <a asp-action="Notifications" class="list-group-item list-group-item-action">
+                        <i class="bi bi-bell text-danger"></i> View Notifications
+                        @if (ViewBag.UnreadNotifications > 0)
+                        {
+                            <span class="badge bg-danger float-end">@ViewBag.UnreadNotifications new</span>
+                        }
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-info-circle"></i> System Information</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2">
+                        <strong>Application:</strong> ReportingApp v1.0
+                    </li>
+                    <li class="mb-2">
+                        <strong>Framework:</strong> ASP.NET Core 8.0
+                    </li>
+                    <li class="mb-2">
+                        <strong>Database:</strong> MySQL (Pomelo)
+                    </li>
+                    <li>
+                        <strong>Server Time:</strong> @DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
